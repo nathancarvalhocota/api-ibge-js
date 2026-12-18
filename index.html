@@ -6,20 +6,37 @@
 </head>
 <body>
   <h1>Estados Brasileiros</h1>
+  <button type="button" id="buscar-estados">Buscar estados</button>
+  <p id="status-busca" role="status"></p>
   <ul id="estados"></ul>
 
   <script>
-    fetch('https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome')
-      .then(resposta => resposta.json())
-      .then(estados => {
-        const lista = document.getElementById('estados');
+    const botao = document.getElementById('buscar-estados');
+    const statusBusca = document.getElementById('status-busca');
+    const lista = document.getElementById('estados');
 
+    botao.addEventListener('click', async () => {
+      botao.disabled = true;
+      statusBusca.textContent = 'Buscando estados…';
+
+      try {
+        const resposta = await fetch('https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome');
+        if (!resposta.ok) throw new Error('Falha na API do IBGE');
+
+        const estados = await resposta.json();
+        lista.replaceChildren();
         for (const estado of estados) {
           const li = document.createElement('li');
           li.textContent = `${estado.nome} (${estado.sigla})`;
           lista.appendChild(li);
         }
-      });
+        statusBusca.textContent = '';
+      } catch {
+        statusBusca.textContent = 'Não foi possível buscar os estados. Tente novamente.';
+      } finally {
+        botao.disabled = false;
+      }
+    });
   </script>
 </body>
 </html>
