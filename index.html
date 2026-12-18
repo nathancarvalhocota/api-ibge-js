@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Estados do Brasil</title>
+</head>
+<body>
+  <ul id="estados"></ul>
+
+  <script>
+    fetch('https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome')
+      .then(resposta => resposta.json())
+      .then(estados => {
+        const lista = document.getElementById('estados');
+
+        for (const estado of estados) {
+          const li = document.createElement('li');
+          li.textContent = estado.nome;
+          lista.appendChild(li);
+        }
+      });
+  </script>
+</body>
+</html>
