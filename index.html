@@ -5,6 +5,7 @@
   <title>Estados do Brasil</title>
 </head>
 <body>
+  <h1>Estados Brasileiros</h1>
   <ul id="estados"></ul>
 
   <script>
@@ -15,7 +16,7 @@
 
         for (const estado of estados) {
           const li = document.createElement('li');
-          li.textContent = estado.nome;
+          li.textContent = `${estado.nome} (${estado.sigla})`;
           lista.appendChild(li);
         }
       });
